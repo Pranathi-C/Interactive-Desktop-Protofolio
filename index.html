@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Interactive Desk</title>
+    <meta name="description" content="An interactive desk showcasing my interests, hobbies, and careers." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="logo">Desk Atlas</h1>
+      <p class="tagline">Explore my interests, hobbies, and careers — interact with items on the desk.</p>
+    </header>
+
+    <main>
+      <section class="hero reveal">
+        <h2>Welcome to my workspace</h2>
+        <p>Scroll down and click the desk items to learn more.</p>
+      </section>
+
+      <section class="desk-section" aria-labelledby="desk-title">
+        <h2 id="desk-title" class="sr-only">Interactive desk</h2>
+        <div class="desk" role="group" aria-label="Desk items">
+          <!-- Decorative items -->
+          <div class="decor" aria-hidden="true">
+            <!-- Desk mat to anchor items visually -->
+            <svg class="mat" width="720" height="360" viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="matShadow" x="-20%" y="-40%" width="140%" height="180%">
+                  <feDropShadow dx="0" dy="18" stdDeviation="18" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+              <rect x="8" y="8" width="704" height="344" rx="28" fill="#2b2f3a" opacity="0.5" filter="url(#matShadow)"/>
+            </svg>
+
+            <!-- Pencil -->
+            <img class="plant plant-left" src="assets/icons/plant-left.png" alt="">
+            <img class="plant plant-right" src="assets/icons/plant-right.png" alt="">
+            <img class="pencil-img" src="assets/icons/pencil.png" alt="">
+              <rect x="12" y="6" width="150" height="14" rx="7" fill="#fbbf24"/>
+              <rect x="12" y="6" width="150" height="14" rx="7" stroke="rgba(0,0,0,0.2)"/>
+              <polygon points="162,6 176,13 162,20" fill="#e5e7eb"/>
+              <polygon points="176,13 179,13 176,13" fill="#374151"/>
+              <rect x="6" y="8" width="10" height="10" rx="2" fill="#374151"/>
+
+            <!-- Sticky note -->
+            <svg class="sticky" width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="96" height="96" rx="6" fill="#fde68a" stroke="rgba(0,0,0,0.15)"/>
+              <polygon points="84,8 104,8 104,28" fill="#fcd34d"/>
+            </svg>
+            <!-- Paperclip -->
+            <svg class="paperclip" width="100" height="40" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20,20 q0,-12 12,-12 h24 q12,0 12,12 v8 q0,12 -12,12 h-24 q-12,0 -12,-12 v-16" stroke="#9ca3af" stroke-width="4" fill="none" />
+            </svg>
+
+            <!-- Notebook -->
+            <svg class="notebook" width="220" height="160" viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="10" width="200" height="140" rx="10" fill="#f7fafc" stroke="#d1d5db"/>
+              <rect x="10" y="10" width="200" height="24" rx="10" fill="#e5e7eb"/>
+              <g stroke="#e5e7eb">
+                <line x1="22" y1="46" x2="198" y2="46"/>
+                <line x1="22" y1="66" x2="198" y2="66"/>
+                <line x1="22" y1="86" x2="198" y2="86"/>
+                <line x1="22" y1="106" x2="198" y2="106"/>
+                <line x1="22" y1="126" x2="198" y2="126"/>
+              </g>
+            </svg>
+
+            <!-- Second sticky note -->
+            <svg class="sticky2" width="110" height="110" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="96" height="96" rx="6" fill="#bbf7d0" stroke="rgba(0,0,0,0.12)"/>
+              <polygon points="84,8 104,8 104,28" fill="#86efac"/>
+            </svg>
+
+            <!-- Coffee rings near mug area -->
+            <svg class="rings" width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="3">
+                <circle cx="80" cy="60" r="34"/>
+                <circle cx="122" cy="66" r="22"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Items positioned on the desk surface (match reference image) -->
+          <button
+            class="desk-item"
+            data-key="photography"
+            style="left: 8%; top: 70%; --rot: -15deg; --base-scale: 1.02;"
+            aria-label="Photography"
+          >
+            <img src="assets/icons/photography.png" alt="" class="desk-icon">
+          </button>
+
+          <button
+            class="desk-item"
+            data-key="reading"
+            style="left: 26%; top: 46%; --rot: -6deg; --base-scale: 1.06;"
+            aria-label="Reading"
+          >
+            <img src="assets/icons/reading.png" alt="" class="desk-icon">
+          </button>
+
+          <button
+            class="desk-item"
+            data-key="coding"
+            style="left: 44%; top: 40%; --rot: -8deg; --base-scale: 1.16;"
+            aria-label="Coding"
+          >
+            <img src="assets/icons/coding.png" alt="" class="desk-icon">
+          </button>
+
+          <button
+            class="desk-item"
+            data-key="hot chocolate"
+            style="left: 58%; top: 70%; --rot: -2deg; --base-scale: 1.05;"
+            aria-label="Hot Chocolate"
+          >
+            <img src="assets/icons/hot chocolate.png" alt="" class="desk-icon">
+          </button>
+
+          <button
+            class="desk-item"
+            data-key="music"
+            style="left: 68%; top: 42%; --rot: 2deg; --base-scale: 1.05;"
+            aria-label="Music"
+          >
+            <img src="assets/icons/music.png" alt="" class="desk-icon">
+          </button>
+
+          <button
+            class="desk-item"
+            data-key="travel"
+            style="left: 84%; top: 32%; --rot: 4deg; --base-scale: 1.0;"
+            aria-label="Travel"
+          >
+            <img src="assets/icons/travel.png" alt="" class="desk-icon">
+          </button>
+
+          <button
+            class="desk-item"
+            data-key="career"
+            style="left: 78%; top: 16%; --rot: 3deg; --base-scale: 1.02;"
+            aria-label="Career"
+          >
+            <img src="assets/icons/career.png" alt="" class="desk-icon">
+          </button>
+        </div>
+
+        <!-- Info panel for item details -->
+        <aside id="info-panel" class="info-panel" aria-live="polite" hidden>
+          <button class="close" aria-label="Close panel">×</button>
+          <h3 id="info-title"></h3>
+          <p id="info-body"></p>
+        </aside>
+      </section>
+
+      <section class="content-section reveal">
+        <h2>About me</h2>
+        <p>
+          I’m passionate about learning and creating. I don't really have a one hooby so I want to learn as many things as possible. My favorite quote is "Jack of all trades, master of none, but oftentimes better than the master of one." I love this quote becuase people judge it with even listen to the full part; most of us only know the first two parts, but when it's full it's kind of beautiful in a meaningful way. This site is a playful way to share my interests, hobbies, and careers. Interact with the desk items above to dive deeper.
+        </p>
+      </section>
+
+      <section class="content-section reveal alt">
+        <h2>What’s on the desk?</h2>
+        <ul class="desk-legend">
+          <li>📷 Photography</li>
+          <li>💻 Coding</li>
+          <li>🎵 Music</li>
+          <li>📚 Reading</li>
+          <li>✈️ Travel</li>
+          <li>☕️ Hot Chocolate</li>
+          <li>💼 Career</li>
+        </ul>
+      </section>
+
+      <section class="content-section reveal">
+        <h2>Get in touch</h2>
+        <p>
+          Want to collaborate or just say hi? 
+          Email: chilipipranathi39@gmail.com
+          Number: +1 361 466 7473
+          Insta Hanndle: @pranathi_chilipi
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>© <span id="year"></span> Desk Atlas</small>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+/* Base reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #1c1c1c;
+  background: #8b5a2b;
+  /* Wood grain effect */
+  background-image:
+    repeating-linear-gradient( 25deg, rgba(255,255,255,0.06) 0 8px, rgba(0,0,0,0.05) 8px 16px),
+    linear-gradient(90deg, #87522a, #925b2e, #8a4e24);
+  background-attachment: fixed;
+}
+
+:root {
+  --desk-width: min(1200px, 92vw);
+  --desk-height: clamp(540px, 46vw, 760px);
+  --panel-bg: #111827;
+  --panel-fg: #e5e7eb;
+  --accent: #f59e0b;
+}
+
+.sr-only { position: absolute; left: -9999px; }
+
+.site-header { text-align: center; padding: 28px 16px 8px; color: #f8f8f8; }
+.logo { margin: 0; font-weight: 800; letter-spacing: 0.5px; }
+.tagline { margin: 6px 0 0; opacity: 0.9; }
+
+.hero { text-align: center; padding: 72px 16px 48px; color: #fff; }
+.hero h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; }
+.hero p { margin: 0; opacity: 0.95; }
+
+.desk-section { display: grid; place-items: center; padding: 24px 0 56px; }
+.desk {
+  position: relative;
+  width: var(--desk-width);
+  height: var(--desk-height);
+  border-radius: 22px;
+  background:
+    radial-gradient(1200px 400px at 50% 120%, rgba(0,0,0,0.35), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.03)),
+    repeating-linear-gradient( 0deg, rgba(0,0,0,0.05) 0 3px, rgba(255,255,255,0.03) 3px 6px),
+    #a5682a;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 2px 6px rgba(255,255,255,0.2), inset 0 -4px 10px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+/* Desk items */
+.desk-item {
+  position: absolute;
+  /* slightly smaller base so all items comfortably fit without overlap */
+  width: clamp(90px, 9vw, 130px);
+  height: clamp(90px, 9vw, 130px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: block;
+  transform: rotate(var(--rot, 0deg)) scale(var(--base-scale, 1));
+  transform-origin: top left;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease;
+  z-index: 1;
+}
+.desk-item .desk-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.28));
+}
+.desk-item:hover, .desk-item:focus-visible {
+  transform: rotate(var(--rot, 0deg)) translateY(-4px) scale(calc(var(--base-scale, 1) * 1.04));
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Decorative items on the desk */
+.desk .decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.desk .decor > * {
+  position: absolute;
+}
+.desk .decor .mat { left: 16%; top: 26%; opacity: 0.7; }
+.desk .decor .pencil { left: 6%; top: 12%; transform: rotate(-12deg); opacity: 0.9; }
+.desk .decor .sticky { right: 8%; top: 16%; transform: rotate(8deg); opacity: 0.9; }
+.desk .decor .paperclip { left: 72%; bottom: 12%; transform: rotate(18deg); opacity: 0.8; }
+.desk .decor .notebook { left: 32%; top: 14%; transform: rotate(2deg); opacity: 0.9; }
+.desk .decor .sticky2 { left: 10%; bottom: 10%; transform: rotate(-6deg); opacity: 0.9; }
+.desk .decor .rings { right: 8%; bottom: 14%; opacity: 0.45; }
+
+/* Info panel */
+.info-panel {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  width: min(380px, 90vw);
+  padding: 18px 18px 20px;
+  border-radius: 14px;
+  background: var(--panel-bg);
+  color: var(--panel-fg);
+  box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+  z-index: 1000;
+}
+.info-panel.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.info-panel .close { 
+  position: absolute; top: 8px; right: 10px;
+  background: transparent; border: 0; color: #fff; font-size: 22px; cursor: pointer;
+}
+.info-panel h3 { margin: 4px 0 8px; font-size: 20px; color: #fbbf24; }
+.info-panel p { margin: 0; line-height: 1.6; }
+
+/* Content sections with scroll reveal */
+.content-section {
+  margin: 48px auto;
+  width: min(900px, 92vw);
+  background: rgba(255,255,255,0.9);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 16px 46px rgba(0,0,0,0.25);
+}
+.content-section.alt { background: rgba(255,255,255,0.8); }
+
+.site-footer { text-align: center; color: #f1f1f1; padding: 36px 0 60px; }
+
+/* Reveal transitions */
+.reveal { opacity: 0; transform: translateY(24px) scale(0.98); transition: opacity 420ms ease, transform 420ms ease; }
+.reveal.in-view { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Positions and sizes (tweak freely) */
+.desk .decor .plant-left {
+  left: 3%;
+  top: 5%;
+  width: clamp(70px, 10vw, 140px);
+  transform: rotate(-2deg);
+  opacity: 0.95;
+}
+.desk .decor .plant-right {
+  right: 3%;
+  bottom: 8%;
+  width: clamp(90px, 12vw, 180px);
+  transform: rotate(2deg);
+  opacity: 0.95;
+}
+.desk .decor .pencil-img {
+  left: 8%;
+  top: 14%;
+  width: clamp(140px, 16vw, 240px);
+  transform: rotate(-10deg);
+  opacity: 0.95;
+    }
